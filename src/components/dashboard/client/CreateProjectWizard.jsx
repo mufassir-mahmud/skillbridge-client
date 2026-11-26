@@ -55,7 +55,7 @@ export default function CreateProjectWizard({ onPublish }) {
     skills: ["React", "TypeScript", "D3.js"],
     duration: "2–3 months",
     deadline: "2025-06-18",
-    files: [],
+    resources: [],
   });
 
   const updateFormData = (fields) => {
@@ -451,59 +451,83 @@ export default function CreateProjectWizard({ onPublish }) {
               </div>
 
               {/* File Upload */}
-              <div>
-                <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                  Attachments
-                </label>
+              
+<div>
+  <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
+    Project Resources & Reference Links
+  </label>
 
-                <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-zinc-300 dark:border-zinc-700 rounded-xl cursor-pointer hover:border-[#8661F1] dark:hover:border-[#8661F1] transition-colors bg-zinc-50/50 dark:bg-zinc-950/30">
-                  <ArrowUpFromLine
-                    width={28}
-                    height={28}
-                    className="text-zinc-400 mb-2"
-                  />
+  <div className="space-y-3">
+    {formData.resources.map((resource, idx) => (
+      <div
+        key={idx}
+        className="flex flex-col sm:flex-row gap-2"
+      >
+        <select
+          value={resource.type}
+          onChange={(e) => {
+            const updated = [...formData.resources];
+            updated[idx].type = e.target.value;
+            setFormData({ ...formData, resources: updated });
+          }}
+          className="px-3 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm"
+        >
+          <option value="documentation">Documentation</option>
+          <option value="figma">Figma Design</option>
+          <option value="github">GitHub</option>
+          <option value="readme">README</option>
+          <option value="other">Other</option>
+        </select>
 
-                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    Drop project files here, or{" "}
-                    <span className="text-[#8661F1]">browse</span>
-                  </p>
+        <input
+          type="url"
+          value={resource.url}
+          onChange={(e) => {
+            const updated = [...formData.resources];
+            updated[idx].url = e.target.value;
+            setFormData({ ...formData, resources: updated });
+          }}
+          placeholder="https://example.com/project-resource"
+          className="flex-1 px-3 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm outline-none focus:border-[#8661F1]"
+        />
 
-                  <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
-                    Up to 5 files, 25 MB each
-                  </p>
+        <button
+          type="button"
+          onClick={() => {
+            setFormData({
+              ...formData,
+              resources: formData.resources.filter((_, i) => i !== idx),
+            });
+          }}
+          className="text-zinc-400 hover:text-rose-500 px-2"
+        >
+          <Xmark width={16} height={16} />
+        </button>
+      </div>
+    ))}
 
-                  <input
-                    type="file"
-                    multiple
-                    onChange={handleFileUpload}
-                    className="hidden"
-                  />
-                </label>
+    <button
+      type="button"
+      onClick={() =>
+        setFormData({
+          ...formData,
+          resources: [
+            ...formData.resources,
+            { type: "documentation", url: "" },
+          ],
+        })
+      }
+      className="flex items-center gap-2 text-sm font-medium text-[#8661F1] hover:text-[#7046DF]"
+    >
+      + Add Resource Link
+    </button>
+  </div>
 
-                {/* Uploaded File List */}
-                {formData.files.length > 0 && (
-                  <div className="mt-3 space-y-2">
-                    {formData.files.map((file, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center justify-between p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs"
-                      >
-                        <span className="font-medium text-zinc-700 dark:text-zinc-300 truncate">
-                          {file.name}
-                        </span>
+  <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-2">
+    Add project documentation, Figma designs, GitHub repositories, or other reference links.
+  </p>
+</div>
 
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveFile(idx)}
-                          className="text-zinc-400 hover:text-rose-500 ml-2"
-                        >
-                          <Xmark width={14} height={14} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
             </div>
           </div>
         )}

@@ -55,7 +55,7 @@ const { data: session, isPending } = authClient.useSession();
  console.log(session);
  const user = session?.user ;
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-default-200 bg-background/80 backdrop-blur-xl">
+    <nav className="sticky top-0 z-50 w-full border-b border-default-200 bg-[#F4F4FF] backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
 
         {/* Logo */}
